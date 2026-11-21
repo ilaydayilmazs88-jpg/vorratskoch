@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Das Pitch Deck zu Vorratskoch, der Budget-Resteküche für Studierende.">
+  <meta name="theme-color" content="#173b30">
+  <title>Vorratskoch | Pitch Deck</title>
+  <link rel="stylesheet" href="deck.css">
+  <script src="deck.js" defer></script>
+</head>
+<body>
+  <header class="toolbar">
+    <a class="wordmark" href="#titel" aria-label="Vorratskoch, Titelfolie"><span class="mark" aria-hidden="true"><i></i></span> Vorratskoch</a>
+    <p class="toolbar-context">Digital Business <span>·</span> Team 4</p>
+    <button id="overview-toggle" class="tool" type="button" aria-expanded="false" aria-controls="overview" hidden>Alle Folien</button>
+  </header>
+
+  <nav id="overview" class="overview" aria-label="Folienübersicht" hidden></nav>
+
+  <main class="deck" id="praesentation" aria-label="Vorratskoch Pitch Deck">
+    <section class="slide cover dark" id="titel" aria-labelledby="h-titel" data-label="Vorratskoch">
+      <div class="cover-copy">
+        <div class="kicker"><span></span> Hochschule München · Digital Business</div>
+        <h1 id="h-titel">Vorrats<span>koch</span></h1>
+        <p class="cover-question">Was kann ich heute kochen, wenn ich höchstens <em>2&nbsp;€</em> zukaufen will?</p>
+        <p class="lead">Die Budget-Resteküche für Studierende. Sie findet Gerichte für den vorhandenen Vorrat und zeigt, was der Einkauf kosten würde.</p>
+        <p class="cover-meta">Team 4 <span>·</span> November 2026</p>
+      </div>
+      <figure class="cover-art">
+        <img src="omelett.jpg" width="864" height="1296" alt="Spinat-Omelett mit Joghurt und kleinen Tomaten auf einem Keramikteller">
+        <figcaption>Spinat-Omelett mit Dip<br><strong>0,00 € Zukauf im Prototypbeispiel</strong></figcaption>
+      </figure>
+    </section>
+
+    <section class="slide" id="problem" aria-labelledby="h-problem" data-label="Problemstellung">
+      <header class="slide-head"><p class="kicker"><span></span> Problemstellung</p><h2 id="h-problem">Ein Rezept allein beantwortet die Budgetfrage nicht.</h2></header>
+      <div class="slide-body split problem-layout">
+        <div class="rows">
+          <div><h3>Was sollte ich zuerst verbrauchen?</h3><p>Teilpackungen liegen im Kühlschrank. Wann sie aufgebraucht werden sollten, muss beim Kochen mitgedacht werden.</p></div>
+          <div><h3>Was kostet der Einkauf wirklich?</h3><p>Wer 60 g einer Zutat braucht, muss eventuell eine ganze Packung kaufen. Bei kleinem Budget zählt der Kassenbetrag.</p></div>
+          <div><h3>Was lässt sich ohne Umwege planen?</h3><p>Haushalte müssen Vorrat, Rezeptmengen und passende Preise für dieselbe Mahlzeit zusammenbringen.</p></div>
+        </div>
+        <figure class="stat-panel dark">
+          <span class="label">Lebensmittelabfälle in Deutschland · 2023</span>
+          <strong class="big">58<span> %</span></strong>
+          <p>entfielen auf private Haushalte, rund 6,3 Mio. Tonnen von insgesamt 10,9 Mio. Tonnen.</p>
+          <div class="bar waste" role="img" aria-label="Rund 58 Prozent private Haushalte, rund 42 Prozent übrige Sektoren"><i></i></div>
+          <figcaption>Haushaltsabfälle umfassen auch unvermeidbare Bestandteile. <a href="https://www.umweltbundesamt.de/themen/abfall-ressourcen/abfallwirtschaft/abfallvermeidung/lebensmittelabfaelle" target="_blank" rel="noopener">[1] Umweltbundesamt ↗</a></figcaption>
+        </figure>
+      </div>
+      <footer class="slide-foot"><span>Der konkrete Anwendungsfall ist die nächste Mahlzeit mit kleinem Zukaufbudget.</span><span>02 / 12</span></footer>
+    </section>
+
+    <section class="slide" id="loesung" aria-labelledby="h-loesung" data-label="Lösung und Rechenbeispiel">
+      <header class="slide-head"><p class="kicker"><span></span> Lösungsidee</p><h2 id="h-loesung">Vorrat und Budget ergeben einen Kochvorschlag.</h2></header>
+      <div class="slide-body solution-layout">
+        <ol class="steps">
+          <li><b>01</b><h3>Vorrat erfassen</h3><p>Für eine Portion sind 2 Eier, 100 g Spinat und 60 g Naturjoghurt da. Der Spinat soll bis morgen weg.</p></li>
+          <li><b>02</b><h3>Grenze setzen</h3><p>Maximal 2 € Zukauf. Die Suche sortiert nach Preis, Zeit oder Dringlichkeit der Vorräte.</p></li>
+          <li><b>03</b><h3>Passend ersetzen</h3><p>Beim Spinat-Omelett ersetzt vorhandener Naturjoghurt den Kräuterquark im Dip.</p></li>
+        </ol>
+        <div class="result-strip"><div><span class="label">Geschätzter Zukauf</span><strong class="big">0,00 €</strong></div><p>Die Packung Kräuterquark für <strong>1,49 €</strong> entfällt im Beispiel. Wo Zutaten fehlen, kalkuliert Python ganze Packungen aus dem Preiskatalog.</p></div>
+      </div>
+      <footer class="slide-foot"><span>Nachspielbares Beispiel mit Richtpreisen. <a href="../README.md" target="_blank" rel="noopener">[7] Prototyp und Probelauf ↗</a></span><span>03 / 12</span></footer>
+    </section>
+
+    <section class="slide" id="prototyp" aria-labelledby="h-prototyp" data-label="Prototyp und Kochassistent">
+      <header class="slide-head"><p class="kicker"><span></span> Python-Prototyp</p><h2 id="h-prototyp">Der Premium-Chat vergleicht und speichert.</h2></header>
+      <div class="slide-body split prototype-layout">
+        <figure class="chat-proof">
+          <a href="kochassistent.jpg" target="_blank" rel="noopener" aria-label="Screenshot des Kochassistenten vergrößern"><img src="kochassistent.jpg" width="356" height="443" alt="Kochassistent bestätigt die Übernahme eines EDEKA-Beispielpreises in den Katalog und zeigt anschließend 450 Gramm Tomaten im Vorrat."></a>
+          <figcaption>Originalaufnahme · simulierter Partnerpreis <span aria-hidden="true">↗</span></figcaption>
+        </figure>
+        <div class="rows">
+          <div><h3>Im Gespräch erledigen</h3><p>Vorrat abfragen, Tomatenpreise vergleichen und einen Treffer nach Bestätigung in den Preiskatalog oder Vorrat übernehmen.</p></div>
+          <div><h3>Einkauf und Mahlzeiten verbinden</h3><p>Erfasste Käufe helfen bei persönlichen Angebotstipps. Der Wochenplan kombiniert Vorrat, Aufbrauchtermine und verfügbare Angebote zu einer Einkaufsliste nach Händler.</p></div>
+          <div><h3>Preise nachvollziehen</h3><p>Python berechnet Mengen und Preise. Öffentliche Preismeldungen sind datiert. Die Partnerseite prüft simulierte Angebote alle 15 Minuten, solange der Server läuft.</p></div>
+        </div>
+      </div>
+      <footer class="slide-foot"><span>Lokale App-Aktionen mit optionalem Sprachmodell. <a href="https://openfoodfacts.github.io/open-prices/guides/data/" target="_blank" rel="noopener">[6] Open Prices ↗</a> · <a href="../README.md" target="_blank" rel="noopener">[7] Prototyp ↗</a></span><span>04 / 12</span></footer>
+    </section>
+
+    <section class="slide" id="wettbewerb" aria-labelledby="h-wettbewerb" data-label="Wettbewerb und Differenzierung">
+      <header class="slide-head"><p class="kicker"><span></span> Wettbewerbsanalyse</p><h2 id="h-wettbewerb">Der Unterschied liegt in der konkreten Kochentscheidung.</h2></header>
+      <div class="slide-body competition-layout">
+        <div class="comparison" role="table" aria-label="Wettbewerber und ihr Schwerpunkt laut Anbieter">
+          <div class="comparison-row comparison-head" role="row"><div role="columnheader">Anbieter</div><div role="columnheader">Schwerpunkt laut Anbieter</div></div>
+          <div class="comparison-row" role="row"><div role="rowheader">KptnCook <a href="https://www.kptncook.com/de/faqs" target="_blank" rel="noopener" aria-label="Quelle 3, KptnCook">[3] ↗</a></div><div role="cell">Rezepte aus vorhandenen Zutaten, Wochenplanung und KI-Kochtipps mit Alternativen.</div></div>
+          <div class="comparison-row" role="row"><div role="rowheader">marktguru <a href="https://info.marktguru.de/" target="_blank" rel="noopener" aria-label="Quelle 4, marktguru">[4] ↗</a></div><div role="cell">Angebote und Prospekte suchen, Produkte auf die Einkaufsliste setzen und Cashback nutzen.</div></div>
+          <div class="comparison-row" role="row"><div role="rowheader">Too Good To Go <a href="https://www.toogoodtogo.com/de/how-does-the-app-work" target="_blank" rel="noopener" aria-label="Quelle 5, Too Good To Go">[5] ↗</a></div><div role="cell">Überschüssige Lebensmittel von Betrieben als Überraschungstüten in der Nähe reservieren.</div></div>
+        </div>
+        <div class="takeaway"><span class="label">Vorratskochs USP</span><p>Ein Rezept mit konkreten Restmengen, passenden Ersatzzutaten und einem nachvollziehbaren Packungsbetrag innerhalb eines festen Zukauflimits.</p></div>
+      </div>
+      <footer class="slide-foot"><span>KptnCook hat die größte Überschneidung. Im Pilot prüfen wir denselben Kochfall mit beiden Apps.</span><span>05 / 12</span></footer>
+    </section>
+
+    <section class="slide" id="markt" aria-labelledby="h-markt" data-label="Marktabschätzung für Deutschland">
+      <header class="slide-head"><p class="kicker"><span></span> Marktabschätzung</p><h2 id="h-markt">Deutschland ist der Markt. Der Pilot startet in München.</h2></header>
+      <div class="slide-body market-layout">
+        <div class="market-stages">
+          <div class="market-stage"><span class="label">TAM · Ausgangspopulation</span><strong class="big">2,86 Mio.</strong><p>Studierende in Deutschland im Wintersemester 2025/26. <a href="https://genesis.destatis.de/datenbank/online/table/21311-0001" target="_blank" rel="noopener">[2] Destatis ↗</a></p></div>
+          <div class="market-stage"><span class="label">SAM · Startsegment</span><strong class="big">430–860 Tsd.</strong><p>Wenn 15–30 % regelmäßig selbst kochen und häufig mit knappem Budget planen. Der Anteil ist eine Projektannahme.</p></div>
+          <div class="market-stage"><span class="label">SOM · Ziel im ersten Jahr</span><strong class="big">200</strong><p>Erstnutzende im Szenario mit vier Campusaktionen, je 250 erreichten Personen und 20 % Aktivierung für eine Budgetsuche.</p></div>
+        </div>
+        <p class="formula">Szenario für das Startsegment <strong>2.864.160 × 15–30 % ≈ 430.000–860.000 Personen</strong></p>
+      </div>
+      <footer class="slide-foot"><span>Die Reichweite ist ein Planungsszenario. Der erste Münchner Pilot soll 20 Studierende über Fachschaften und Wohnheime gewinnen.</span><span>06 / 12</span></footer>
+    </section>
+
+    <section class="slide dark" id="kunden" aria-labelledby="h-kunden" data-label="Kunden und Nutzerversprechen">
+      <header class="slide-head"><p class="kicker"><span></span> Geschäftsmodell · Kunden</p><h2 id="h-kunden">Studierende zuerst. Weitere Haushalte und Handel danach.</h2></header>
+      <div class="slide-body customer-layout">
+        <div class="customer-cards">
+          <article><span class="label">Startsegment · B2C</span><h3>Studierende</h3><p>Wer regelmäßig selbst kocht und knapp kalkuliert, sieht schnell, welche Mahlzeit mit den vorhandenen Resten ins Budget passt.</p></article>
+          <article><span class="label">Erweiterung · B2C</span><h3>Familien und preisbewusste Haushalte</h3><p>Wer für mehrere Portionen und Tage einkauft, kann Restmengen, Zukauf und Händler in einem Plan abgleichen.</p></article>
+          <article><span class="label">Mögliche Partner · B2B</span><h3>Supermärkte</h3><p>Ein gekennzeichnetes Angebot erscheint dort, wo für ein Rezept oder einen Einkauf ohnehin Bedarf besteht.</p></article>
+        </div>
+        <p class="customer-promise">Der Nutzen für Haushalte wird an weniger Zukauf, kürzerer Planung und mehr verwendeten Vorräten gemessen.</p>
+      </div>
+      <footer class="slide-foot"><span>Die Relevanz für Handelspartner lässt sich über Aufnahmen von Angeboten in Einkaufslisten prüfen.</span><span>07 / 12</span></footer>
+    </section>
+
+    <section class="slide" id="erloese" aria-labelledby="h-erloese" data-label="Erlösmodell und Preis">
+      <header class="slide-head"><p class="kicker"><span></span> Geschäftsmodell · Erlöse</p><h2 id="h-erloese">Gratis verwalten, für die Einkaufsplanung zahlen.</h2></header>
+      <div class="slide-body revenue-layout">
+        <article class="price-card"><span class="label">Basis · B2C</span><strong class="big">0 €</strong><h3>Vorrat und Budgetsuche</h3><p>Bestände und Aufbrauchtermine erfassen. Rezepte nach der eigenen Zukaufgrenze finden.</p></article>
+        <article class="price-card premium"><span class="label">Premium · B2C</span><strong class="big">3,99 €<small> / Monat</small></strong><h3>Planung automatisieren</h3><p>Kochassistent, persönliche Angebotstipps, Wochenplanung und nach Händler sortierte Einkaufsliste.</p><p class="fine">Preisannahme · Der Prototyp-Test ist kostenlos.</p></article>
+        <article class="price-card"><span class="label">Partnerschaft · B2B</span><strong class="big">99 €<small> / Markt und Monat</small></strong><h3>Relevante Angebote platzieren</h3><p>Als Gesprächsanker für eine Pilotgebühr. Enthalten wären gekennzeichnete Platzierungen und eine Auswertung der Übernahmen in Einkaufslisten.</p></article>
+      </div>
+      <footer class="slide-foot"><span>Lidl, REWE und EDEKA dienen im Prototyp als fiktive Partnerbeispiele. <a href="../README.md" target="_blank" rel="noopener">[7] Projektstand ↗</a></span><span>08 / 12</span></footer>
+    </section>
+
+    <section class="slide" id="kosten" aria-labelledby="h-kosten" data-label="Kostenstruktur und Kostentreiber">
+      <header class="slide-head"><p class="kicker"><span></span> Geschäftsmodell · Kosten</p><h2 id="h-kosten">Entwicklung und verlässliche Preisdaten treiben die Kosten.</h2></header>
+      <div class="slide-body split costs-layout">
+        <div class="rows">
+          <div><h3>Entwicklung und Betrieb</h3><p>Planungslogik, App-Pflege, Tests, Infrastruktur und Support. Im Prototyp laufen Berechnung und SQLite-Speicher lokal.</p></div>
+          <div><h3>Preis- und Partnerdaten</h3><p>Händler anbinden sowie Packungsgrößen, Gültigkeit, Filialbezug und Datenqualität laufend prüfen.</p></div>
+          <div><h3>Kosten mit wachsender Nutzung</h3><p>Zahlungsgebühren, Kundengewinnung und bei optionalem Cloud-Einsatz zusätzliche Modellkosten.</p></div>
+        </div>
+        <aside class="cost-example">
+          <span class="label">Vereinfachte Modellrechnung</span>
+          <strong class="big">240</strong>
+          <h3>zahlende Abos zur Deckung der angesetzten Fixkosten</h3>
+          <p><strong>600 €</strong> Fixkosten/Monat ÷ <strong>2,50 €</strong> Deckungsbeitrag/Abo nach Abgaben und variablen Kosten.</p>
+          <p class="fine">Beide Werte sind illustrative Annahmen. Unternehmerlohn, Startinvestitionen und Partnererlöse liegen außerhalb dieser Rechnung.</p>
+        </aside>
+      </div>
+      <footer class="slide-foot"><span>Im Pilot erfassen wir Entwicklungs- und Datenpflegeaufwand, bevor wir den laufenden Betrieb kalkulieren.</span><span>09 / 12</span></footer>
+    </section>
+
+    <section class="slide" id="zahlungsbereitschaft" aria-labelledby="h-validierung" data-label="Zahlungsbereitschaft prüfen">
+      <header class="slide-head"><p class="kicker"><span></span> Validierung</p><h2 id="h-validierung">Wann lohnt sich Premium für 3,99 €?</h2></header>
+      <div class="slide-body validation-layout">
+        <div class="value-equation"><div><span class="label">Illustratives Nutzenbeispiel</span><strong class="big">4,47 €</strong></div><p>Wenn pro Monat drei Einkäufe von je 1,49 € entfallen, übersteigt der eingesparte Zukauf den Abo-Preis um <strong>0,48 €</strong>. Der Pilot prüft, ob das zusätzlich zur Gratis-Budgetsuche gelingt.</p></div>
+        <div class="validation-grid">
+          <div><h3>Mehrwert messen</h3><p>20 Studierende testen Basis und Premium je zwei Wochen in wechselnder Reihenfolge. Sie dokumentieren Zukäufe per Beleg, Planungszeit und verwendete Vorräte.</p></div>
+          <div><h3>Preis und Partner testen</h3><p>Nach echter Nutzung eine unverbindliche Vormerkung für 3,99 € anbieten. Zusätzlich drei Märkte zu Datenzugang, Pilotgebühr und Erfolgsmessung befragen.</p></div>
+        </div>
+      </div>
+      <footer class="slide-foot"><span>4,47 € sind eine Beispielrechnung. Vormerkungen zeigen Interesse. Ein bezahlter Pilot prüft die tatsächliche Zahlungsbereitschaft.</span><span>10 / 12</span></footer>
+    </section>
+
+    <section class="slide dark" id="roadmap" aria-labelledby="h-roadmap" data-label="Roadmap und nächste Entscheidung">
+      <header class="slide-head"><p class="kicker"><span></span> Roadmap</p><h2 id="h-roadmap">Vom lokalen Prototyp zur bezahlten Pilotphase.</h2></header>
+      <div class="slide-body roadmap-layout">
+        <ol class="roadmap">
+          <li><span class="label">Jetzt</span><h3>Prototyp vorführen</h3><p>2-€-Kochfall, Preisvergleich im Chat und Wochenplan mit reproduzierbaren Beispieldaten demonstrieren.</p><strong>Funktionsnachweis</strong></li>
+          <li><span class="label">Wochen 1–4</span><h3>Am Campus testen</h3><p>20 Studierende testen Basis und Premium. Ziel sind mindestens 16 selbstständig gelöste Kochfälle und 5 Vormerkungen für Premium.</p><strong>Nutzungs- und Preissignale</strong></li>
+          <li><span class="label">Ab Woche 5</span><h3>Partnerpilot vorbereiten</h3><p>Mit drei Märkten über regionale Angebotsdaten und eine Pilotgebühr sprechen. Bei erkennbarem Zusatznutzen Premium bezahlt testen.</p><strong>Entscheidung über den Pilotstart</strong></li>
+        </ol>
+        <p class="customer-promise">Zuerst prüfen, ob Vorratskoch im Alltag günstigeres Planen ermöglicht und Nutzer dafür zahlen.</p>
+      </div>
+      <footer class="slide-foot"><span>Zeitrahmen und Zielmarken sind Vorschläge für den Projektpilot.</span><span>11 / 12</span></footer>
+    </section>
+
+    <section class="slide" id="quellen" aria-labelledby="h-quellen" data-label="Quellen und Rechenannahmen">
+      <header class="slide-head"><p class="kicker"><span></span> Nachweise</p><h2 id="h-quellen">Quellen und Rechenannahmen</h2></header>
+      <div class="slide-body sources-layout">
+        <ol class="sources">
+          <li><a href="https://www.umweltbundesamt.de/themen/abfall-ressourcen/abfallwirtschaft/abfallvermeidung/lebensmittelabfaelle" target="_blank" rel="noopener"><strong>Umweltbundesamt · Lebensmittelabfälle ↗</strong></a><p>Menge und Sektoranteile, Berichtsjahr 2023. Folie 2.</p></li>
+          <li><a href="https://genesis.destatis.de/datenbank/online/table/21311-0001" target="_blank" rel="noopener"><strong>Destatis · GENESIS-Tabelle 21311-0001 ↗</strong></a><p>Studierende in Deutschland, Wintersemester 2025/26. Folie 6.</p></li>
+          <li><a href="https://www.kptncook.com/de/faqs" target="_blank" rel="noopener"><strong>KptnCook · Funktionen von Premium und Pro ↗</strong></a><p>Rezepte aus Vorrat, Planung und KI-Assistent. Folie 5.</p></li>
+          <li><a href="https://info.marktguru.de/" target="_blank" rel="noopener"><strong>marktguru · Anbieterwebsite ↗</strong></a><p>Prospekte, Angebotssuche, Cashback und Einkaufsliste. Folie 5.</p></li>
+          <li><a href="https://www.toogoodtogo.com/de/how-does-the-app-work" target="_blank" rel="noopener"><strong>Too Good To Go · So funktioniert die App ↗</strong></a><p>Lokale Suche und Überraschungstüten. Folie 5.</p></li>
+          <li><a href="https://openfoodfacts.github.io/open-prices/guides/data/" target="_blank" rel="noopener"><strong>Open Food Facts · Open Prices Data ↗</strong></a><p>Öffentlich zugängliche Preismeldungen. Folie 4.</p></li>
+          <li><a href="../README.md" target="_blank" rel="noopener"><strong>Team 4 · Vorratskoch-Prototyp und Probelauf ↗</strong></a><p>Python-Implementierung, Beispielpreise und Funktionsumfang. Folien 3, 4 und 8.</p></li>
+        </ol>
+        <aside class="assumptions"><h3>Eigene Annahmen</h3><p>Segmentanteil, Reichweite, Abo-Preis, Pilotgebühr, Kostenmodell und Pilotziele sind Arbeitshypothesen. Preise in den Koch- und Chatbeispielen stammen aus dem Projekt.</p><p class="fine">Webquellen geprüft am 21.11.2026. Titelfoto KI-generiert. Chatbild ist ein Ausschnitt des laufenden Prototyps.</p></aside>
+      </div>
+      <footer class="slide-foot"><a href="#titel">Zur Titelfolie ↑</a><span>12 / 12</span></footer>
+    </section>
+  </main>
+
+  <footer id="controls" class="controls" hidden>
+    <p class="key-hint">Mit <kbd>←</kbd> <kbd>→</kbd> blättern</p>
+    <nav class="pager" aria-label="Folienschalter">
+      <button type="button" id="prev" aria-label="Vorherige Folie"><span aria-hidden="true">←</span></button>
+      <span id="position" class="position" aria-live="polite"></span>
+      <button type="button" id="next" aria-label="Nächste Folie"><span aria-hidden="true">→</span></button>
+    </nav>
+    <button id="fullscreen" class="tool" type="button" hidden>Vollbild</button>
+  </footer>
+</body>
+</html>

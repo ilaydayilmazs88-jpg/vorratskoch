@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="de">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="token" content="__TOKEN__">
+    <title>Vorratskoch</title>
+    <link rel="stylesheet" href="stil.css">
+    <script defer src="ui.js"></script>
+    <script defer src="rezepte.js"></script>
+    <script defer src="preise.js"></script>
+    <script defer src="partner.js"></script>
+    <script defer src="chat.js"></script>
+    <script defer src="profil.js"></script>
+</head>
+<body>
+    <aside>
+        <button class="brand" data-page="entdecken" aria-label="Vorratskoch Startseite">
+            <span class="topflogo" aria-hidden="true"><i></i></span>
+            <span class="brand-name">Vorrats<span>koch</span><small>Rezepte · Vorrat · Preise</small></span>
+        </button>
+        <nav aria-label="Hauptnavigation">
+            <button data-page="entdecken" aria-label="Rezepte entdecken"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4c3-1 6 0 9 2 3-2 6-3 9-2v15c-3-1-6 0-9 2-3-2-6-3-9-2zM12 6v15"/></svg><span class="nav-lang">Rezepte entdecken</span><span class="nav-kurz">Rezepte</span></button>
+            <button data-page="budget" aria-label="Im Budget kochen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11h18l-1.5 6a3 3 0 0 1-3 2H7.5a3 3 0 0 1-3-2zM5 8h14M8 5l1-2m3 2 1-2"/></svg><span class="nav-lang">Im Budget kochen</span><span class="nav-kurz">Budget</span></button>
+            <button data-page="vorrat" aria-label="Mein Vorrat"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="7" width="12" height="14" rx="3"/><path d="M6 4h12v3H6zM6 12h12m-12 5h12"/></svg><span class="nav-lang">Mein Vorrat</span><span class="nav-kurz">Vorrat</span></button>
+            <button data-page="preise" aria-label="Einkauf &amp; Preise"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h18l-2 10H5ZM7 10l3-6m7 6-3-6M9 14v3m6-3v3"/></svg><span class="nav-lang">Einkauf &amp; Preise</span><span class="nav-kurz">Einkauf</span><span class="angebots-punkt" id="angebots-punkt" hidden></span></button>
+        </nav>
+        <div class="konto-leiste" role="group" aria-label="Profil und Tarif">
+            <button id="profil-oeffnen" class="konto-profil" aria-haspopup="dialog" disabled>
+                <span class="konto-avatar" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.4"/><path d="M4.6 20c.5-4.1 3.3-6.2 7.4-6.2s6.9 2.1 7.4 6.2"/></svg><span id="initialen" hidden></span></span>
+                <span class="konto-text"><strong id="profil-name">Mein Profil</strong><small id="profil-tarif">Basis · kostenlos</small></span>
+                <span class="konto-pfeil" aria-hidden="true">›</span>
+            </button>
+            <button id="premium-oeffnen" class="konto-premium" aria-haspopup="dialog" disabled>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 6.5 4.8 3.7L12 4l4.2 6.2L21 6.5l-2.1 10H5.1zM6 20h12"/></svg>
+                <span id="premium-label">Premium entdecken</span>
+            </button>
+        </div>
+    </aside>
+    <main>
+        <section id="entdecken">
+            <div class="hero">
+                <div><h1>Rezepte entdecken</h1><p>Was lässt sich heute aus deinem Vorrat kochen? Finde ein Gericht, das zu deinem Zukaufbudget passt.</p><button data-page="budget">Mit meinem Vorrat kochen <span aria-hidden="true">→</span></button></div>
+                <img id="heroimg" alt="">
+            </div>
+            <div class="switch tabs" role="group" aria-label="Rezeptquelle">
+                <button id="ideen" class="active">International</button>
+                <button id="eigene">Budget-Kochbuch</button>
+                <button id="sammlung">Mein Kochbuch</button>
+                <button id="gemerkt">Meine Merkliste</button>
+            </div>
+            <form id="entform" class="bar filterbar">
+                <label class="grow">Gericht, Zutat oder Rezeptlink<input id="entq" type="search" placeholder="Name, Zutat oder Link"></label>
+                <label>Küche<select id="kueche"><option value="">Alle Küchen</option></select></label>
+                <label>Kategorie<select id="kategorie"><option value="">Alle</option></select></label>
+                <label>Sortieren<select id="rezeptsort"><option value="auswahl">Empfohlen</option><option value="az">Name A–Z</option><option value="beliebt">Häufig geöffnet</option></select></label>
+                <button id="websuche">Suchen oder importieren</button>
+            </form>
+            <div id="rezeptstatus" role="status"></div>
+            <div id="empfehlungen" hidden><div class="line"><h2>Heute empfohlen</h2></div><div id="toprezepte" class="grid topgrid"></div></div>
+            <div class="line"><h2 id="galerietitel">Alle Rezepte</h2><span id="anzahl" role="status"></span></div>
+            <div id="galerie" class="grid"></div>
+            <button id="mehr" class="soft more" hidden>Mehr Rezepte anzeigen</button>
+        </section>
+        <section id="budget" hidden>
+            <h1>Im Budget kochen</h1>
+            <p class="seiteninfo">Dein Vorrat zählt mit. Für fehlende Zutaten berechnen wir den Zukauf in ganzen Packungen.</p>
+            <form id="budgetform" class="bar">
+                <label>Zukaufbudget (€)<input id="betrag" value="2,00" inputmode="decimal" required></label>
+                <label>Portionen<input id="portionen" type="number" value="1" min="1" max="20" required></label>
+                <label>Zeitlimit (Min.)<input id="zeit" type="number" min="1" max="1440" placeholder="Beliebig"></label>
+                <label>Priorität<select id="prio"><option>Günstig</option><option>Schnell</option><option>Bald fällig</option><option>Vorrat nutzen</option><option>Wenig Zukauf</option></select></label>
+                <div class="budget-aktionen"><label class="nur-vorrat"><input type="checkbox" id="nullbudget">Ohne Zukauf</label><button>Gerichte finden</button></div>
+            </form>
+            <div id="budgetinfo" role="status"></div>
+            <div id="treffer" class="grid"></div>
+        </section>
+        <section id="vorrat" hidden>
+            <div class="line sectionhead"><h1>Mein Vorrat</h1><div class="switch"><button id="hinzu" class="primaer">Lebensmittel eintragen</button><button id="vorrat-online">Online finden</button><button id="scan">Code scannen</button></div></div>
+            <div id="vorratstats" class="stats"></div>
+            <div class="bar filterbar" id="vorrat-filter">
+                <label class="grow">Lebensmittel suchen<input type="search" id="lagerq" placeholder="z. B. Tomaten"></label>
+                <label>Aufbrauchtermin<select id="lagerfilter"><option value="alle">Alle Einträge</option><option value="bald">In den nächsten 3 Tagen</option><option value="vorbei">Termin vorbei</option><option value="ohne">Ohne Termin</option><option value="spaeter">Später</option></select></label>
+                <label>Sortieren<select id="lagersort"><option value="termin">Nächster Termin</option><option value="name">Name A–Z</option><option value="neu">Zuletzt hinzugefügt</option></select></label>
+            </div>
+            <div id="lager" class="rows"></div>
+            <button class="soft vorrat-kochen" id="vorrat-kochen" data-page="budget" hidden>Mit diesem Vorrat kochen →</button>
+            <button class="soft vorrat-kochen" id="vorrat-retten" data-page="budget" data-reste hidden>Rezepte für bald fällige Vorräte</button>
+        </section>
+        <section id="preise" hidden>
+            <div class="line sectionhead"><h1>Einkauf &amp; Preise</h1><div class="switch">
+                <button class="soft" id="preisplus">+ Preis eintragen</button><button class="primaer" id="partner-plan" hidden>Einkauf und Woche planen</button>
+            </div></div>
+            <div class="switch tabs" role="group" aria-label="Einkaufsbereiche">
+                <button id="markt" aria-controls="packungsansicht">Preisvergleich</button>
+                <button id="partner-tab" aria-controls="partner">Partnerangebote<span id="partner-tab-punkt" class="angebots-punkt" aria-hidden="true" hidden></span></button>
+                <button id="lokal" aria-controls="packungsansicht">Mein Preiskatalog</button>
+            </div>
+            <div id="partner" hidden>
+            <div class="partner-hinweis"><strong>Partnerprogramm im Uni-Prototyp</strong><p>Lidl, REWE und EDEKA sind Beispielpartner. Händler und Preise dienen zur Simulation bezahlter, gekennzeichneter Angebotsplatzierungen.</p></div>
+            <div id="partner-personal" class="partner-block">
+                <div class="line sectionhead"><h2>Angebote für dich</h2><button class="soft" id="partner-demo" aria-pressed="false" hidden>Beispiel testen</button></div>
+                <div id="partner-beispiel" class="panel" hidden></div>
+                <div id="partner-tipps" class="grid"></div>
+            </div>
+            <div class="partner-block">
+                <div class="line sectionhead"><div><h2>Partnerpreise vergleichen</h2><p id="partner-stand" class="meta" role="status"></p></div><button class="soft" id="partner-aktuell">Angebote prüfen</button></div>
+                <div class="bar filterbar"><label class="grow">Produkt suchen<input id="partner-q" type="search" placeholder="z. B. Nudeln oder Milch"></label><label>Händler<select id="partner-markt"><option value="">Alle Beispielpartner</option></select></label></div>
+                <div id="partner-karten" class="grid"></div>
+            </div>
+            <div class="partner-block" id="partner-verlauf" hidden>
+                <div class="line sectionhead"><h2>Einkaufshistorie</h2><button class="soft" id="einkauf-plus">Kauf eintragen</button></div>
+                <p class="meta">Ein Produkt gilt als regelmäßig gekauft, wenn du es innerhalb von 60 Tagen an mindestens zwei verschiedenen Tagen gekauft hast.</p>
+                <div id="einkauf-historie" class="rows"></div>
+            </div>
+            </div>
+            <div id="packungsansicht">
+            <form id="preisform" class="bar filterbar">
+                <label class="grow">Produkt, Zutat oder EAN<input type="search" id="preisq" placeholder="z. B. Tomaten, Äpfel oder EAN"></label>
+                <button id="aktuell">Suchen und vergleichen</button>
+                <details id="preisfilter" class="filter-details">
+                    <summary>Standort und Meldedatum <span id="preisfilter-wert">Deutschland</span></summary>
+                    <div class="preisfilter">
+                    <label>Land<select id="preisland"><option value="DE">Deutschland</option><option value="AT">Österreich</option><option value="CH">Schweiz</option></select></label>
+                    <label>Region<input id="preisregion" maxlength="100" placeholder="Bundesland oder Kanton"></label>
+                    <label>Stadt<input id="preisstadt" maxlength="100" placeholder="Alle Städte"></label>
+                    <label>Meldedatum von<input id="preisvon" type="date"></label>
+                    <label>Meldedatum bis<input id="preisbis" type="date"></label>
+                    </div>
+                </details>
+            </form>
+            <div id="preisinfo" role="status"></div>
+            <div id="preis-zutaten" class="panel" hidden></div>
+            <div id="preis-lose" class="panel" hidden></div>
+            <div id="marktansicht">
+                <div id="produktideen" class="grid"></div>
+                <div id="vergleich" hidden>
+                    <div class="line sectionhead"><div><h2 id="produktname"></h2><div id="produktmeta" class="meta"></div></div><div class="switch"><button class="soft" id="vergleichplus">+ Preis erfassen</button><button id="vergleich-vorrat">In meinen Vorrat</button></div></div>
+                    <div id="preiskarten" class="stats"></div>
+                    <div class="bar filterbar">
+                        <label class="grow">Laden oder Ort<input id="ladenfilter" type="search" placeholder="z. B. Berlin"></label>
+                        <label>Sortieren<select id="angebotssort"><option value="preis">Günstigster Preis</option><option value="neu">Neueste Meldung</option></select></label>
+                    </div>
+                    <div class="rows" id="angebote"></div>
+                </div>
+            </div>
+            <div id="katalogansicht" hidden>
+                <div class="line"><button class="soft" id="produktplus">+ Produkt anlegen</button><label>Sortieren<select id="preissort"><option value="name">Name A–Z</option><option value="preis">Günstigster Preis</option><option value="offen">Preis offen zuerst</option></select></label></div>
+                <div class="rows" id="preiseListe"></div>
+            </div>
+            </div>
+        </section>
+    </main>
+    <button id="bot" aria-label="Kochassistent · Premium" title="Kochassistent" aria-expanded="false" aria-controls="chat" disabled><span class="kochbot" aria-hidden="true"><i></i></span><span class="bot-text">Kochassistent</span><span id="bot-premium" aria-hidden="true">Premium</span></button>
+    <div id="chat" hidden>
+        <header><div><b>Kochassistent</b><small id="chatmodus">Premium · Vorratskoch</small></div><button id="zu" aria-label="Chat schließen">×</button></header>
+        <div id="verlauf" role="log" aria-label="Chatverlauf" aria-live="polite"><div class="chat-nachricht antwort"><p class="chat-text">Frag mich nach deinem Vorrat, einem Preisvergleich oder einem Wochenplan.</p></div></div>
+        <div class="chatideen" role="group" aria-label="Schnellauswahl">
+            <button class="soft chat-preisknopf" data-frage="Preise vergleichen">Preise vergleichen</button>
+            <button class="soft" data-frage="Was habe ich in meinem Vorrat?">Mein Vorrat</button>
+            <button class="soft" data-frage="Was kann ich für 3 € kochen?">Unter 3 €</button>
+            <button class="soft" data-frage="Was sollte ich bald aufbrauchen?">Bald aufbrauchen</button>
+            <button class="soft" data-frage="Welche Angebote passen zu meinen Einkäufen?">Meine Angebote</button>
+            <button class="soft" data-frage="Erstelle einen Wochenplan">Wochenplan</button>
+        </div>
+        <form id="chatform"><input id="frage" aria-label="Frage an den Kochassistenten" placeholder="Frage stellen …" required maxlength="800"><button id="chat-senden">Senden</button></form>
+        <details><summary>Chat und optionales Sprachmodell</summary>
+            <label class="check"><input id="ollama" type="checkbox" disabled>Ollama für freie Rezeptfragen nutzen</label>
+            <label>Installiertes Modell<input id="modell" value="qwen3:4b" disabled></label>
+            <button id="ollama-pruefen" class="soft" disabled>Ollama-Verbindung prüfen</button>
+            <p id="ollama-status" class="meta" role="status">Das optionale Sprachmodell gehört zum Premium-Test.</p>
+            <button id="chatneu" class="soft">Neuer Chat</button>
+        </details>
+    </div>
+    <dialog id="dialog"><button id="close" aria-label="Schließen">×</button><div id="inhalt"></div></dialog>
+    <div id="meldung" role="status" hidden></div>
+    <div id="versionshinweis" class="panel" role="alert" hidden>Dieser Tab verwendet einen älteren App-Server. Starte <b>Restekueche-starten.cmd</b> und verwende den Tab, den der Starter öffnet.</div>
+</body>
+</html>
